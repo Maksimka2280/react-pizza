@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { loadState } from "./storage";
 import axios from "axios";
 import { PREFIX } from "../helpers/API";
-import { RooState } from "./store";
+import { RootState } from "./store";
 
 export const JWT_PERESI_STATE = 'userData';
 
@@ -65,7 +65,7 @@ export const register = createAsyncThunk(
     }
 );
 
-export const getProfile = createAsyncThunk<Profile, void, { state: RooState }>(
+export const getProfile = createAsyncThunk<Profile, void, { state: RootState }>(
     'user/profile',
     async (_, thunkApi) => {
         const jwt = thunkApi.getState().user.jwt;
@@ -100,13 +100,6 @@ export const userSlice = createSlice({
         builder.addCase(getProfile.fulfilled, (state, action: PayloadAction<Profile>) => {
             state.profile = action.payload;
         });
-           builder.addCase(register.fulfilled, (state, action ) => {
-            if(!action.payload){
-                return
-            }
-        });
-      
-      
     },
 });
 

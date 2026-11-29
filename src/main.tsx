@@ -8,7 +8,7 @@ import './index.css';
 import { Cart } from './pages/Cart/Cart.tsx';
 import { LAyout } from './layout/Menu/Menu.tsx';
 import { Product } from './components/Product/Product.js';
-import axios from 'axios';
+import axios, { AxiosResponse } from 'axios';
 import { PREFIX } from './helpers/API.ts';
 import AuthLAyout from './layout/Auth/AuthLayout.tsx';
 import { RequesAuth } from './helpers/ReauireAuth.tsx';
@@ -38,7 +38,7 @@ const router = createBrowserRouter([
         loader:
         async ({ params }) => {
           return defer({
-            data: new Promise<void>((resolve, reject, ) => {
+            data: new Promise<AxiosResponse>((resolve, reject) => {
                  setTimeout(() => {
                     axios.get(`${PREFIX}/products/${params.id}`).then(data => resolve(data)).catch(e => reject(e) )
                  },2000);

@@ -4,7 +4,7 @@ import './Menu.css';
 import Button from "../../components/Button/Button";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { RooState, typeAppDispatch } from "../../store/store";
+import { RootState, typeAppDispatch } from "../../store/store";
 import { getProfile, userActions } from "../../store/user.slice";
 
 
@@ -13,7 +13,7 @@ import { getProfile, userActions } from "../../store/user.slice";
 export function LAyout() {
     const navigate = useNavigate()
     const dispatch = useDispatch<typeAppDispatch>()
-    const sprofile = useSelector((s: RooState) => s.user.profile)
+    const sprofile = useSelector((s: RootState) => s.user.profile)
 
     const LogOut = () => {
         dispatch(userActions.logout())

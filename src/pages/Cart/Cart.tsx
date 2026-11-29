@@ -1,9 +1,9 @@
 import './Cart.css';
 import { useSelector } from 'react-redux';
-import { CardProps } from '../../components/Card/Card';
+import { RootState } from '../../store/store';
 
 export function Cart() {
-  const items = useSelector((state: { cart: { items: CardProps[] } }) => state.cart.items);
+  const items = useSelector((state: RootState) => state.cart.items);
   const totalSum = items.reduce((sum, item) => sum + (item.price || 0), 0);
 
   const handleButtonClick = () => {

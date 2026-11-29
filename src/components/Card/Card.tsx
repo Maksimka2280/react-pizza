@@ -2,15 +2,15 @@ import cn from 'classnames';
 import './Card.css';
 import { CardProps } from './Card';
 import { useDispatch, useSelector } from 'react-redux';
-import { typeAppDispatch } from '../../store/store';
-import { cartActions } from '../../store/Cart.slice';
+import { RootState, typeAppDispatch } from '../../store/store';
+import { cartActions } from '../../store/cart.slice';
 
 // Основной компонент Card
 export function Card(props: CardProps) {
   const dispatch = useDispatch<typeAppDispatch>();
 
   // Получаем текущие элементы корзины из Redux
-  const items = useSelector((state: { cart: { items: CardProps[] } }) => state.cart.items);
+  const items = useSelector((state: RootState) => state.cart.items);
 
   // Функция для добавления товара в корзину
   const handleCardAdd = () => {

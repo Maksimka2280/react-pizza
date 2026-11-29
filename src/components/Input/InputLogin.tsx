@@ -7,8 +7,8 @@ export interface InputProps {
     placeholder?: string;
     name: string;
     id: string;
-    value: string;
-    onChange: React.ChangeEventHandler<HTMLInputElement>;
+    value?: string;
+    onChange?: React.ChangeEventHandler<HTMLInputElement>;
   
   }
   function InputLogin({  type, placeholder, name, id , value, onChange }: InputProps) {

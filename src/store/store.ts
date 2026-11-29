@@ -1,14 +1,14 @@
 import { configureStore } from "@reduxjs/toolkit";
-import  userSlice, { JWT_PERESI_STATE }  from './user.slice.ts'
+import userSlice, { JWT_PERESI_STATE } from './user.slice.ts'
 import { saveState } from "./storage.ts";
-import cartActions from "./Cart.slice";
+import cartReducer from "./cart.slice";
 
 
 
 export const store = configureStore({
     reducer: {
        user: userSlice,
-       cart: cartActions,
+       cart: cartReducer,
    
     }
 
@@ -20,7 +20,7 @@ store.subscribe(() => {
 
 
 
-export type RooState =  ReturnType <typeof store.getState>;
+export type RootState = ReturnType<typeof store.getState>;
 export type typeAppDispatch = typeof store.dispatch;
 
 export default store

@@ -2,7 +2,11 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 export interface CartItem {
     id: number;
-    count: number;
+    title: string;
+    ingredients: string;
+    image: string;
+    price: number;
+    rating: number;
 }
 
 export interface CartState {

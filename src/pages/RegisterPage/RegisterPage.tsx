@@ -3,15 +3,11 @@ import './RegisterPage.css';
 import InputLogin from '../../components/Input/InputLogin.tsx';
 import Button from '../../components/Button/Button.tsx';
 import { FormEvent, useEffect, useState } from 'react';
-import axios from 'axios';
-import { PREFIX } from '../../helpers/API.ts';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { typeAppDispatch } from '../../store/store.ts';
-import {  userActions,  } from '../../store/user.slice.ts';
-import { Loginresponse } from '../../interfaces/auth.enterface.ts';
 import { register } from '../../store/user.slice.ts';
-import { RootState } from "@reduxjs/toolkit/query";
+import { RootState } from '../../store/store.ts';
 
 
 export interface registerForm {

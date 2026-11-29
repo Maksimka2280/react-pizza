@@ -6,14 +6,13 @@ import axios, { AxiosError } from 'axios';
 import { PREFIX } from '../../helpers/API.ts';
 import { Product } from '../../interfaces/product.interfsce.ts';
 import { useState, useEffect, ChangeEvent } from 'react';
-import { useDispatch } from "react-redux";
 
 
 export function Menu2() {
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | undefined>();
-  const [filter, setFilter] = useState<string>()
+  const [filter, setFilter] = useState('')
 
  
 
@@ -49,10 +48,6 @@ export function Menu2() {
 
 
 
-  useEffect(() => {
-    getMenu()
-  }, [])
-
   return (
     <div className={cn('big-container__catalog')}>
       <nav className={cn('container-navigation')}>
@@ -64,6 +59,7 @@ export function Menu2() {
         {!isLoading && products.map((p) => (
           <Card
             key={p.id}
+            id={p.id}
             title={p.name}
             ingredients={p.ingredients.join(',')}
             rating={p.rating}

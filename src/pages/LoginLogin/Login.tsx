@@ -1,4 +1,4 @@
-import React, { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import cn from 'classnames';
 import './Login.css';
 import InputLogin from '../../components/Input/InputLogin.tsx';
@@ -6,6 +6,7 @@ import Button from '../../components/Button/Button.tsx';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { typeAppDispatch } from '../../store/store.ts';
+import { RootState } from '../../store/store.ts';
 import { login } from '../../store/user.slice.ts';
 
 function LoginPage() {
@@ -15,7 +16,7 @@ function LoginPage() {
     const [errors, setErrors] = useState<{ useremail?: string; password?: string }>({});
     const navigate = useNavigate();
     const dispatch = useDispatch<typeAppDispatch>();
-    const jwt = useSelector((s: RooState) => s.user.jwt);
+    const jwt = useSelector((s: RootState) => s.user.jwt);
 
 
     useEffect(() => {
