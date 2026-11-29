@@ -5,6 +5,7 @@ import { PREFIX } from "../helpers/API";
 import { RootState } from "./store";
 
 export const JWT_PERESI_STATE = 'userData';
+export const DEMO_SESSION_TOKEN = 'local-demo-session';
 
 
 interface LoginResponse {
@@ -13,6 +14,7 @@ interface LoginResponse {
 
 export interface UserPersistentState {
     jwt: string | null;
+    profile?: Profile;
 }
 
 export  interface Profile {
@@ -30,8 +32,11 @@ export interface UserState {
 }
 
 
+const persistedState = loadState<UserPersistentState>(JWT_PERESI_STATE);
+
 const initialState: UserState = {
-    jwt: loadState<UserPersistentState>(JWT_PERESI_STATE)?.jwt ?? null,
+    jwt: persistedState?.jwt ?? null,
+    profile: persistedState?.profile,
     loginErrorMessage: ''
 }
 
@@ -85,8 +90,21 @@ export const userSlice = createSlice({
         addJwt: (state, action: PayloadAction<string>) => {
             state.jwt = action.payload;
         },
+        demoLogin: (state, action: PayloadAction<string>) => {
+            const email = action.payload;
+            state.jwt = DEMO_SESSION_TOKEN;
+            state.profile = {
+                id: 0,
+                email,
+                address: '',
+                name: email.split('@')[0] || email,
+                phone: '',
+            };
+            state.loginErrorMessage = '';
+        },
         logout: (state) => {
-            state.jwt = null
+            state.jwt = null;
+            state.profile = undefined;
         },
     },
     

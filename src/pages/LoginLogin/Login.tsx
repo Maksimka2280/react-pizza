@@ -5,12 +5,10 @@ import InputLogin from '../../components/Input/InputLogin.tsx';
 import Button from '../../components/Button/Button.tsx';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { typeAppDispatch } from '../../store/store.ts';
-import { RootState } from '../../store/store.ts';
-import { login } from '../../store/user.slice.ts';
+import { RootState, typeAppDispatch } from '../../store/store.ts';
+import { userActions } from '../../store/user.slice.ts';
 
 function LoginPage() {
-    const [error, setError] = useState<string | null>(null);
     const [useremail, setUseremail] = useState('');
     const [password, setPassword] = useState('');
     const [errors, setErrors] = useState<{ useremail?: string; password?: string }>({});
@@ -30,7 +28,7 @@ function LoginPage() {
         const errors: { useremail?: string; password?: string } = {};
 
         if (!useremail.trim()) {
-            errors.useremail = 'Почта пользователя обязательна';
+            errors.useremail = 'Логин обязателен';
         }
         if (!password) {
             errors.password = 'Пожалуйста, введите пароль';
@@ -41,23 +39,14 @@ function LoginPage() {
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
-        setError(null);
 
         const validationErrors = validate();
         if (Object.keys(validationErrors).length > 0) {
             setErrors(validationErrors);
             return; 
         }
-        sendLogin(useremail, password);
-    };
-
-    const sendLogin = async (email: string, password: string) => {
-        try {
-            await dispatch(login({ email, password }));
-            navigate('/'); 
-        } catch (err: any) {
-            setError(err.message || 'Ошибка входа. Попробуйте снова.');
-        }
+        setErrors({});
+        dispatch(userActions.demoLogin(useremail.trim()));
     };
 
     return (
@@ -65,15 +54,16 @@ function LoginPage() {
             <div className={cn('two-container')}>
                 <form className={cn('login-container')} onSubmit={submit}>
                     <h1>Вход</h1>
+                    <p>Демо-вход: введите любой логин и пароль.</p>
 
-                    {/* Поле для email */}
+                    {/* Поле для логина */}
                     <div className={cn('container-input')}>
                         {errors.useremail && <div className={cn('error-div')}>{errors.useremail}</div>}
-                        <label htmlFor="email" className={cn('label-input')}>Ваш Email</label>
+                        <label htmlFor="email" className={cn('label-input')}>Ваш логин</label>
                         <InputLogin
-                            type="email"
-                            placeholder="Email"
-                            name="email"
+                            type="text"
+                            placeholder="Логін"
+                            name="login"
                             id="email"
                             value={useremail}
                             onChange={(e) => setUseremail(e.target.value)}
@@ -93,8 +83,6 @@ function LoginPage() {
                             onChange={(e) => setPassword(e.target.value)}
                         />
                     </div>
-
-                    {error && <div className={cn('error-global')}>{error}</div>}
 
                     <div className={cn('button-container')}>
                         <Button type="submit" appersnce="big">Вход</Button>

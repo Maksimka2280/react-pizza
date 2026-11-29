@@ -5,7 +5,7 @@ import Button from "../../components/Button/Button";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState, typeAppDispatch } from "../../store/store";
-import { getProfile, userActions } from "../../store/user.slice";
+import { DEMO_SESSION_TOKEN, getProfile, userActions } from "../../store/user.slice";
 
 
 
@@ -14,6 +14,7 @@ export function LAyout() {
     const navigate = useNavigate()
     const dispatch = useDispatch<typeAppDispatch>()
     const sprofile = useSelector((s: RootState) => s.user.profile)
+    const jwt = useSelector((s: RootState) => s.user.jwt)
 
     const LogOut = () => {
         dispatch(userActions.logout())
@@ -27,8 +28,10 @@ export function LAyout() {
     }, [location])
 
     useEffect(() => {
-        dispatch(getProfile())
-    }, [dispatch])
+        if (jwt && jwt !== DEMO_SESSION_TOKEN) {
+            dispatch(getProfile());
+        }
+    }, [dispatch, jwt])
 
     return (
         <div className={cn('answer-container')}>

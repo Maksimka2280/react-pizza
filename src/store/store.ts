@@ -15,7 +15,8 @@ export const store = configureStore({
 });
 
 store.subscribe(() => {
-    saveState({jwt: store.getState().user.jwt }, JWT_PERESI_STATE)
+    const { jwt, profile } = store.getState().user;
+    saveState({ jwt, profile }, JWT_PERESI_STATE)
 })
 
 
